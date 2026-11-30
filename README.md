@@ -24,7 +24,7 @@ Experienced ERP developer with deep expertise in Frappe Framework and Odoo custo
 - **Responsive Design**: Mobile-friendly interface for on-the-go management
 - **Export Capabilities**: Easy data export for further analysis
 
-### Technical Features
+### Technical Featur
 - **Modern Tech Stack**: Built with Next.js 16, TypeScript, and Tailwind CSS
 - **Database Integration**: PostgreSQL with Prisma ORM for reliable data management
 - **Form Validation**: Comprehensive client and server-side validation using Zod
