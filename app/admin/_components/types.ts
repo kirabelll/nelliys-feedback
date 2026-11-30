@@ -264,7 +264,7 @@ export interface RatingDistributionItem {
 }
 
 export interface RatingStats {
-  key: RatingFieldKey;
+  key: string;
   label: string;
   shortLabel: string;
   count: number;

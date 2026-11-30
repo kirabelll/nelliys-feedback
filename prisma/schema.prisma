@@ -226,3 +226,38 @@ model Feedback {
 
   @@map("feedback")
 }
+
+model CoffeeFeedback {
+  id                    String   @id @default(cuid())
+  branch                String   @default("dembel")
+  customerName          String?
+  contactInfo           String?
+
+  // Q1: Overall experience (loved_it | good | okay | needs_improvement)
+  overallExperience     String
+  // Q2: Visit purpose (quick_takeaway | work_study | meeting | meal_snack)
+  visitPurpose          String
+  // Q3: Ordered items (multi-select)
+  orderedItems          String[]
+
+  // Q4: Service & Quality Ratings (1-5 scale)
+  tasteQuality          Int
+  serviceSpeed          Int
+  staffFriendliness     Int
+  seatingCleanliness    Int
+  wifiAmbiance          Int
+
+  // Q5: Recommendation likelihood (NPS 0-10)
+  npsScore              Int
+
+  // Q6: How did you first hear about Dembel location
+  discoverySource       String
+
+  // Q7: Optional improvement text
+  improvementSuggestion String?
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("coffee_feedback")
+}

@@ -228,7 +228,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
-    const [uiFeedback, serviceFeedback] = await Promise.all([
+    const [uiFeedback, serviceFeedback, coffeeFeedback] = await Promise.all([
       withRetry(() =>
         prisma.uIFeedback.findMany({
           orderBy: { createdAt: 'desc' },
@@ -242,12 +242,18 @@ export async function GET() {
         prisma.serviceFeedback.findMany({
           orderBy: { createdAt: 'desc' },
         })
+      ),
+      withRetry(() =>
+        prisma.coffeeFeedback.findMany({
+          orderBy: { createdAt: 'desc' },
+        })
       )
     ]);
     
     return NextResponse.json({
       uiFeedback,
       serviceFeedback,
+      coffeeFeedback,
     });
   } catch (error) {
     console.error('Error fetching feedback:', error);

@@ -1,140 +1,127 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { toast } from "sonner";
+import { useSyncExternalStore } from "react";
+import { Building2, Coffee } from "lucide-react";
 import Header from "./header";
-import UIFeedbackForm from "@/components/ui-feedback-form";
 import ServiceFeedbackWizard from "@/components/service-feedback-wizard";
+import CoffeeFeedbackForm from "@/components/coffee-feedback-form";
+import { useLanguage } from "@/components/language-provider";
 
-const formSchema = z.object({
-  comment: z
-    .string()
-    .max(500, "Comment must be at most 500 characters")
-    .optional(),
-});
+type CompanyId = "yetaf" | "nelliys-coffee";
+const COMPANY_EVENT = "nelliys-company-change";
 
-type FormData = z.infer<typeof formSchema>;
+function getCompanySnapshot(): CompanyId {
+  const params = new URLSearchParams(window.location.search);
+  const param = params.get("company");
+  return param === "nelliys-coffee" || param === "coffee"
+    ? "nelliys-coffee"
+    : "yetaf";
+}
 
+function getServerCompanySnapshot(): CompanyId {
+  return "yetaf";
+}
+
+function subscribeCompany(callback: () => void): () => void {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(COMPANY_EVENT, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(COMPANY_EVENT, callback);
+  };
+}
 
 export default function Home() {
-  const form = useForm<FormData>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      comment: "",
-    },
-  });
+  const { t } = useLanguage();
+  const company = useSyncExternalStore(
+    subscribeCompany,
+    getCompanySnapshot,
+    getServerCompanySnapshot
+  );
 
-  const onSubmit = async (data: FormData) => {
-    try {
-      const response = await fetch("/api/registration", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        if (result.details) {
-          // Handle validation errors from the server
-          result.details.forEach((error: any) => {
-            form.setError(error.path[0] as keyof FormData, {
-              type: "manual",
-              message: error.message,
-            });
-          });
-        }
-        
-        throw new Error(result.error || "Registration failed");
-      }
-
-      // Reset form after successful submission
-      form.reset();
-      
-      toast.success("Feedback submitted!", {
-        description: "Thank you for your feedback.",
-      });
-    } catch (error) {
-      console.error("Submission error:", error);
-      toast.error("Something went wrong", {
-        description: error instanceof Error ? error.message : "Please try again later.",
-      });
+  const handleSelectCompany = (nextCompany: CompanyId) => {
+    const url = new URL(window.location.href);
+    if (nextCompany === "yetaf") {
+      url.searchParams.delete("company");
+    } else {
+      url.searchParams.set("company", nextCompany);
     }
+    window.history.replaceState({}, "", url.toString());
+    window.dispatchEvent(new Event(COMPANY_EVENT));
   };
+
+  const cs = t.coffee.companySelector;
 
   return (
     <div className="min-h-screen bg-zinc-50 font-sans dark:bg-black">
       <Header />
-      <div className="flex items-center justify-center p-4">
-        <div className="w-full max-w-6xl mx-auto space-y-8">
-          {/* Registration Form */}
-          {/* <Card className="w-full max-w-2xl mx-auto rounded-sm">
-            <CardHeader>
-              <CardTitle>Quick Feedback</CardTitle>
-              <CardDescription>
-                  Share your thoughts or comments with us.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 ">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                  <FormField
-                    control={form.control}
-                    name="comment"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Your Feedback</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Enter any additional comments or feedback..."
-                            className="resize-none rounded-md w-xl"
-                            rows={4}
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+      <div className="p-4 sm:p-6">
+        <div className="w-full max-w-4xl mx-auto space-y-6">
+          {/* Optional Feedback Selector per Company */}
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground text-center">
+              {cs.prompt}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => handleSelectCompany("yetaf")}
+                className={`flex items-center gap-3.5 rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                  company === "yetaf"
+                    ? "border-primary bg-background shadow-sm"
+                    : "border-border bg-background/60 hover:border-primary/40"
+                }`}
+              >
+                <div
+                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${
+                    company === "yetaf"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  <Building2 className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-semibold text-sm truncate">{cs.yetafName}</div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {cs.yetafDesc}
                   </div>
+                </div>
+              </button>
 
-                  <Button 
-                    type="submit" 
-                    className="w-full rounded-md" 
-                    disabled={form.formState.isSubmitting}
-                  >
-                    {form.formState.isSubmitting ? "Submitting..." : "Submit Feedback"}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card> */}
-
-          {/* Service Feedback Form - Multi-step Wizard */}
-          <div className="w-full">
-            <ServiceFeedbackWizard />
+              <button
+                type="button"
+                onClick={() => handleSelectCompany("nelliys-coffee")}
+                className={`flex items-center gap-3.5 rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                  company === "nelliys-coffee"
+                    ? "border-amber-600 bg-background shadow-sm"
+                    : "border-border bg-background/60 hover:border-amber-500/50"
+                }`}
+              >
+                <div
+                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${
+                    company === "nelliys-coffee"
+                      ? "bg-amber-700 text-white"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  <Coffee className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-semibold text-sm truncate">{cs.coffeeName}</div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {cs.coffeeDesc}
+                  </div>
+                </div>
+              </button>
+            </div>
           </div>
+
+          {company === "nelliys-coffee" ? (
+            <CoffeeFeedbackForm />
+          ) : (
+            <ServiceFeedbackWizard />
+          )}
         </div>
       </div>
     </div>

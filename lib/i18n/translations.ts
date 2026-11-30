@@ -1,3 +1,5 @@
+import { COFFEE_TRANSLATIONS, CoffeeTranslations } from "./coffee-translations";
+
 export type Locale = "en" | "am" | "om";
 
 export const LOCALE_OPTIONS: Array<{
@@ -275,10 +277,12 @@ export interface TranslationDictionary {
       otherContactMethod: string;
     };
   };
+  coffee: CoffeeTranslations;
 }
 
 export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   en: {
+    coffee: COFFEE_TRANSLATIONS.en,
     header: {
       brandLink: "Service Feedback",
       adminLink: "Admin Dashboard",
@@ -589,6 +593,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
   },
   am: {
+    coffee: COFFEE_TRANSLATIONS.am,
     header: {
       brandLink: "የአገልግሎት አስተያየት",
       adminLink: "የአስተዳዳሪ ዳሽቦርድ",
@@ -868,6 +873,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
   },
   om: {
+    coffee: COFFEE_TRANSLATIONS.om,
     header: {
       brandLink: "Yaada Tajaajilaa",
       adminLink: "Daashboordii Bulchiinsaa",
