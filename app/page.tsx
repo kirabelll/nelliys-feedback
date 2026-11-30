@@ -18,7 +18,7 @@ import {
 import { toast } from "sonner";
 import Header from "./header";
 import UIFeedbackForm from "@/components/ui-feedback-form";
-import ServiceFeedbackForm from "@/components/service-feedback-form";
+import ServiceFeedbackWizard from "@/components/service-feedback-wizard";
 
 const formSchema = z.object({
   comment: z
@@ -131,9 +131,9 @@ export default function Home() {
             </CardContent>
           </Card> */}
 
-          {/* Service Feedback Form */}
+          {/* Service Feedback Form - Multi-step Wizard */}
           <div className="w-full">
-            <ServiceFeedbackForm />
+            <ServiceFeedbackWizard />
           </div>
         </div>
       </div>

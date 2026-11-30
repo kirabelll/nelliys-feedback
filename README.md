@@ -6,14 +6,14 @@ A comprehensive customer feedback management system built with Next.js, designed
 
 **ERP Developer | Frappe & Odoo Specialist**
 
-Experienced ERP developer with deep expertise in Frappe Framework and Odoo customization. Specialized in building scalable business solutions, custom modules, and seamless integrations. Proficient in Python, JavaScript, and modern web technologies. Passionate about optimizing business processes through innovative ERP implementations.
+Experienced ERP developer with deep expertise in Frappe Framework and Odoo customization. Specialized in building scalable business solutions, custom modules, and seamless integrations. Proficient in Python, JavaScript, and modern web technologies. Passionate about optimizing business
 
 ## 🚀 Features
 
 ### Customer Feedback Collection
 - **Comprehensive Service Feedback Form**: Structured feedback collection covering all aspects of service delivery
 - **Multi-Service Support**: Handles feedback for fuel delivery, lubricant supply, technical support, and custom services
-- **Rating System**: 1-5 star ratings for 13 different service quality metrics
+- **Rating System**: 1-5 star ratings for 13 different service quality metr
 - **Open-Ended Questions**: Detailed feedback collection for qualitative insights
 - **Follow-up Management**: Optional customer follow-up requests with preferred contact methods
 
